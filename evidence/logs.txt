@@ -1,0 +1,24 @@
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-003" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-003
+content-type: application/json
+{"status":"healthy","uptime":72,"timestamp":"2026-12-31T07:39:47.690Z","dependencies":{"api":"up"}}
+
+# Next.js server log, lines for this request
+{"level":30,"time":"2026-12-31T07:39:47.683Z","service":"med-clinic-web","correlationId":"exam-FA23-BCS-003","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-31T07:39:47.690Z","service":"med-clinic-web","correlationId":"exam-FA23-BCS-003","method":"GET","path":"/api/health","dependencies":{"api":"up"},"msg":"health check"}
+{"level":30,"time":"2026-12-31T07:39:47.690Z","service":"med-clinic-web","correlationId":"exam-FA23-BCS-003","method":"GET","path":"/api/health","status":200,"durationMs":5,"msg":"request completed"}
+
+# API server log, same correlation ID passed on by the frontend
+{"level":30,"time":"2026-12-31T07:39:47.690Z","service":"med-clinic-api","correlationId":"exam-FA23-BCS-003","req":{"method":"GET","url":"/api/v1/health"},"res":{"statusCode":200},"responseTime":2,"msg":"request completed"}
+
+# The same check from a second web server (port 3001) whose API address is unreachable
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-003-api-down" http://localhost:3001/api/health
+HTTP/1.1 503 Service Unavailable
+x-correlation-id: exam-FA23-BCS-003-api-down
+content-type: application/json
+{"status":"unhealthy","uptime":2,"timestamp":"2026-12-31T07:39:48.418Z","dependencies":{"api":"down"}}
+
+{"level":30,"time":"2026-12-31T07:39:48.413Z","service":"med-clinic-web","correlationId":"exam-FA23-BCS-003-api-down","method":"GET","path":"/api/health","msg":"request received"}
+{"level":50,"time":"2026-12-31T07:39:48.418Z","service":"med-clinic-web","correlationId":"exam-FA23-BCS-003-api-down","method":"GET","path":"/api/health","dependencies":{"api":"down"},"msg":"health check"}
+{"level":30,"time":"2026-12-31T07:39:48.418Z","service":"med-clinic-web","correlationId":"exam-FA23-BCS-003-api-down","method":"GET","path":"/api/health","status":503,"durationMs":3,"msg":"request completed"}

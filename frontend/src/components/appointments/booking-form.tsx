@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { controlStyles, Field } from '@/components/ui/field';
@@ -30,6 +30,7 @@ export function BookingForm({ initialSlot = null }: { initialSlot?: ClinicSlot |
   const [reason, setReason] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const booking = useCreateAppointment();
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   const refusal = booking.error;
   const isConflict = refusal instanceof ApiError && refusal.status === 409;
@@ -55,6 +56,8 @@ export function BookingForm({ initialSlot = null }: { initialSlot?: ClinicSlot |
           setSlot(null);
           setReason('');
         },
+        // The outcome is shown under the heading, which may be off screen on a phone.
+        onSettled: () => headingRef.current?.focus(),
         onError: (error) => {
           if (!(error instanceof ApiError)) return;
           if (error.status === 422) {
@@ -69,7 +72,7 @@ export function BookingForm({ initialSlot = null }: { initialSlot?: ClinicSlot |
 
   return (
     <form noValidate onSubmit={submit} aria-labelledby="booking-heading" className="panel grid gap-5 p-5 sm:p-6">
-      <h2 id="booking-heading" className="text-2xl font-bold">
+      <h2 ref={headingRef} id="booking-heading" tabIndex={-1} className="text-2xl font-bold outline-none">
         Book an appointment
       </h2>
 

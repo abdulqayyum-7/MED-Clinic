@@ -6,10 +6,9 @@ import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/ui/field';
 import { request } from '@/lib/api/client';
 import { ApiError, errorMessage, type FieldErrors } from '@/lib/api/error';
-import { useSignIn } from './use-sign-in';
+import { signInAndContinue } from './sign-in';
 
 export function RegisterForm() {
-  const signIn = useSignIn();
   const [errors, setErrors] = useState<FieldErrors>({});
   const [failure, setFailure] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
@@ -25,7 +24,7 @@ export function RegisterForm() {
     setIsPending(true);
     try {
       await request('/api/register', { method: 'POST', body: { name, username, password } });
-      const message = await signIn(username, password);
+      const message = await signInAndContinue(username, password);
       if (!message) return;
       setFailure(message);
     } catch (error) {

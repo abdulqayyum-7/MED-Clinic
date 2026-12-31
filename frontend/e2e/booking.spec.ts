@@ -50,6 +50,7 @@ test('student1 signs in, books a slot and sees it in the list', async ({ page })
 test('a slot taken by someone else shows the API message and leaves the list unchanged', async ({ page, request }) => {
   const open = await request.get(`${apiUrl}/resources?q=skin&available=true&limit=1`);
   const slot = (await open.json()).data[0];
+  await page.setViewportSize({ width: 390, height: 664 }); // the message must be in view on a phone too
   await signIn(page, 'student1', `/login?callbackUrl=${encodeURIComponent(`/dashboard?slot=${slot.id}`)}`);
   await page.getByLabel('Reason for your visit').fill('Rash on my left arm');
 
@@ -58,6 +59,7 @@ test('a slot taken by someone else shows the API message and leaves the list unc
 
   const form = page.getByRole('form', { name: 'Book an appointment' });
   await expect(form.getByRole('alert')).toContainText('Slot already taken. Please choose another time.');
+  await expect(form.getByRole('alert')).toBeInViewport();
   await expect(page.getByRole('article').filter({ hasText: 'Rash on my left arm' })).toHaveCount(0);
 });
 

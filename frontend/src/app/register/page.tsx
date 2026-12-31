@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { AuthCard } from '@/components/auth/auth-card';
 import { AuthLink } from '@/components/auth/auth-link';
 import { RegisterForm } from '@/components/auth/register-form';
@@ -12,18 +11,16 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   return (
-    <Suspense>
-      <AuthCard
-        title="Create your account"
-        intro="For students. Clinic staff accounts are set up by the clinic."
-        footer={
-          <>
-            Already have an account? <AuthLink to="/login">Sign in</AuthLink>
-          </>
-        }
-      >
-        <RegisterForm />
-      </AuthCard>
-    </Suspense>
+    <AuthCard
+      title="Create your account"
+      intro="For students. Clinic staff accounts are set up by the clinic."
+      footer={
+        <>
+          Already have an account? <AuthLink to="/login">Sign in</AuthLink>
+        </>
+      }
+    >
+      <RegisterForm />
+    </AuthCard>
   );
 }

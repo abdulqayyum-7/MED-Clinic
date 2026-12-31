@@ -5,10 +5,9 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/ui/field';
 import type { FieldErrors } from '@/lib/api/error';
-import { useSignIn } from './use-sign-in';
+import { signInAndContinue } from './sign-in';
 
 export function LoginForm() {
-  const signIn = useSignIn();
   const [errors, setErrors] = useState<FieldErrors>({});
   const [failure, setFailure] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
@@ -28,7 +27,7 @@ export function LoginForm() {
     if (Object.keys(problems).length > 0) return;
 
     setIsPending(true);
-    const message = await signIn(username, password);
+    const message = await signInAndContinue(username, password);
     if (message) {
       setFailure(message);
       setIsPending(false);

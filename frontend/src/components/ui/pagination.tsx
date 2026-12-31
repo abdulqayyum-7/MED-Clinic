@@ -10,7 +10,7 @@ function visiblePages(page: number, totalPages: number) {
 }
 
 const step = buttonStyles({ variant: 'secondary', size: 'sm' });
-const disabledStep = cn(step, 'pointer-events-none opacity-50');
+const disabledStep = cn(step, 'pointer-events-none border-line text-muted');
 
 /** Page navigation as links, so every page has its own address. */
 export function Pagination({

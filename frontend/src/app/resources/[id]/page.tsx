@@ -75,12 +75,12 @@ export default async function SlotPage({ params }: Props) {
           <p className="mt-5 max-w-2xl text-lg">{slot.description}</p>
           <dl className="mt-8 grid gap-x-8 gap-y-6 border-t border-line pt-8 sm:grid-cols-2">
             {facts.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex gap-3">
-                <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-pine-600" />
-                <div>
-                  <dt className="text-sm text-muted">{label}</dt>
-                  <dd className="font-semibold">{value}</dd>
-                </div>
+              <div key={label} className="pl-8">
+                <dt className="relative text-sm text-muted">
+                  <Icon aria-hidden className="absolute top-0.5 -left-8 size-5 text-pine-600" />
+                  {label}
+                </dt>
+                <dd className="font-semibold">{value}</dd>
               </div>
             ))}
           </dl>

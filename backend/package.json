@@ -11,7 +11,7 @@
     "dev": "node --watch --env-file-if-exists=.env src/dev.js",
     "start": "node --env-file-if-exists=.env src/dev.js",
     "seed": "node --env-file-if-exists=.env scripts/seed.js",
-    "test": "node --test \"test/**/*.test.js\""
+    "test": "node --test --test-reporter=spec \"test/**/*.test.js\""
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
