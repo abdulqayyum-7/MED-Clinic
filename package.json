@@ -1,6 +1,20 @@
 {
-  "name": "campus-clinic-booking",
+  "name": "med-clinic",
+  "version": "2.0.0",
   "private": true,
-  "scripts": {"dev": "concurrently \"npm:dev:api\" \"npm:dev:web\"", "dev:api": "npm --prefix backend run dev", "dev:web": "npm --prefix frontend run dev", "start:api": "npm --prefix backend start", "build": "npm run build:web", "build:web": "npm --prefix frontend run build"},
-  "devDependencies": {"concurrently": "^9.1.2"}
+  "description": "Campus clinic appointment booking: Next.js frontend and Express API",
+  "engines": { "node": ">=20.9" },
+  "scripts": {
+    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -n api,web -c green,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test": "npm run test:unit && npm run test:api && npm run test:e2e",
+    "test:unit": "npm --prefix frontend test",
+    "test:api": "npm --prefix backend test",
+    "test:e2e": "npm --prefix frontend run test:e2e",
+    "seed": "npm --prefix backend run seed"
+  },
+  "devDependencies": { "concurrently": "^10.1.0" }
 }
